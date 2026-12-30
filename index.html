@@ -12,15 +12,15 @@
       text-align: center;
     }
     header h1 { margin: 0; font-size: 24px; }
-    header p { margin: 6px 0 0; font-size: 14px; opacity: 0.9; }
-    .container { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+    header p { margin: 6px 0 0; font-size: 14px; opacity: 0.92; }
+    .container { max-width: 980px; margin: 20px auto; padding: 0 16px; }
     .section {
       background: #fff; border-radius: 10px; padding: 18px;
       margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
     .section h2 { margin-top: 0; font-size: 18px; color: #0f4c81; }
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
     }
     .btn-link {
@@ -29,26 +29,37 @@
       border-radius: 8px; font-weight: bold; border: 1px solid #c6dcf7;
     }
     .btn-link:hover { background: #d5e6fa; }
-    .tool-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    input[type="text"] {
+    .tool-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+    input[type="text"], input[type="file"] {
       flex: 1; min-width: 200px; padding: 10px;
       border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+      background: #fff;
     }
     button {
       padding: 10px 16px; border: none; border-radius: 6px;
       background: #0f4c81; color: #fff; cursor: pointer; font-size: 14px;
     }
+    button:hover { background: #0b3a63; }
     button.secondary { background: #475569; }
+    button.secondary:hover { background: #334155; }
     .output {
       padding: 12px; background: #f8fafc; border: 1px dashed #94a3b8;
       border-radius: 6px; font-weight: bold; word-break: break-all;
     }
-    /* प्रिंट-फ़्रेंडली लेआउट */
+    .preview-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .preview-grid img {
+      width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px;
+    }
+    .hint { font-size: 13px; color: #475569; margin: 6px 0 0; }
     @media print {
       body { background: #fff; }
       header { background: #fff; color: #000; border-bottom: 2px solid #000; }
       .no-print { display: none !important; }
       .section { box-shadow: none; border: 1px solid #ccc; }
+      .preview-grid img { break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; }
     }
   </style>
 </head>
@@ -56,7 +67,7 @@
 
   <header>
     <h1>Deepak e-Mitra Portal</h1>
-    <p>त्वरित लिंक, प्रिंट-फ़्रेंडली लेआउट और उपयोगी ब्राउज़र टूल्स</p>
+    <p>त्वरित लिंक, प्रिंट-फ़्रेंडली लेआउट, पासवर्ड जनरेटर और इमेज-टू-प्रिंट/PDF टूल</p>
   </header>
 
   <div class="container">
@@ -65,31 +76,47 @@
     <div class="section">
       <h2>ज़रूरी पोर्टल और लिंक्स</h2>
       <div class="grid">
-        <a class="btn-link" href="https://sso.rajasthan.gov.in/" target="_blank">Rajasthan SSO</a>
-        <a class="btn-link" href="https://emitra.rajasthan.gov.in/" target="_blank">e-Mitra Portal</a>
-        <a class="btn-link" href="https://rajpsp.nic.in/" target="_blank">RTE / PSP Portal</a>
-        <a class="btn-link" href="https://uidai.gov.in/" target="_blank">UIDAI (Aadhaar)</a>
+        <a class="btn-link" href="https://sso.rajasthan.gov.in/" target="_blank" rel="noopener">Rajasthan SSO</a>
+        <a class="btn-link" href="https://emitra.rajasthan.gov.in/" target="_blank" rel="noopener">e-Mitra Portal</a>
+        <a class="btn-link" href="https://rajpsp.nic.in/" target="_blank" rel="noopener">RTE / PSP Portal</a>
+        <a class="btn-link" href="https://uidai.gov.in/" target="_blank" rel="noopener">UIDAI (Aadhaar)</a>
+        <a class="btn-link" href="https://janaadhaar.rajasthan.gov.in/" target="_blank" rel="noopener">Jan Aadhaar</a>
+        <a class="btn-link" href="https://rajshaladarpan.rajasthan.gov.in/" target="_blank" rel="noopener">Shala Darpan</a>
+        <a class="btn-link" href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">DigiLocker</a>
+        <a class="btn-link" href="https://janparichay.meripehchaan.gov.in/" target="_blank" rel="noopener">Jan Parichay</a>
       </div>
     </div>
 
-    <!-- 2. छोटा ब्राउज़र टूल: स्ट्रॉन्ग पासवर्ड जनरेटर -->
+    <!-- 2. ब्राउज़र टूल: स्ट्रॉन्ग पासवर्ड जनरेटर -->
     <div class="section no-print">
-      <h2>छोटा टूल: पासवर्ड जनरेटर</h2>
+      <h2>टूल 1: पासवर्ड जनरेटर</h2>
       <div class="tool-row">
-        <button onclick="generatePassword()">नया पासवर्ड बनाएं</button>
-        <button class="secondary" onclick="copyPassword()">कॉपी करें</button>
+        <button type="button" onclick="generatePassword()">नया पासवर्ड बनाएं</button>
+        <button type="button" class="secondary" onclick="copyPassword()">कॉपी करें</button>
       </div>
       <div class="output" id="pwdOutput">यहाँ नया पासवर्ड दिखेगा...</div>
     </div>
 
-    <!-- 3. प्रिंट-फ़्रेंडली ग्राहक पर्ची / नोट -->
+    <!-- 3. ब्राउज़र टूल: इमेज शीट / प्रिंट-टू-PDF -->
+    <div class="section">
+      <h2>टूल 2: दस्तावेज़ / फ़ोटो प्रिंट व PDF शीट</h2>
+      <div class="tool-row no-print">
+        <input type="file" id="imgInput" accept="image/*" multiple onchange="renderImages()">
+        <button type="button" onclick="window.print()">PDF में सेव / प्रिंट करें</button>
+        <button type="button" class="secondary" onclick="clearImages()">साफ़ करें</button>
+      </div>
+      <p class="hint no-print">एक या अधिक JPG/PNG फ़ाइलें चुनें, फिर "PDF में सेव / प्रिंट करें" दबाकर Save as PDF चुनें।</p>
+      <div class="preview-grid" id="imgPreview"></div>
+    </div>
+
+    <!-- 4. प्रिंट-फ़्रेंडली ग्राहक पर्ची / नोट -->
     <div class="section">
       <h2>प्रिंट-फ़्रेंडली स्लिप / नोट</h2>
       <div class="tool-row no-print">
         <input type="text" id="custName" placeholder="ग्राहक का नाम लिखें">
         <input type="text" id="serviceNote" placeholder="काम / टोकन / शुल्क विवरण">
-        <button onclick="updateSlip()">स्लिप तैयार करें</button>
-        <button class="secondary" onclick="window.print()">प्रिंट करें</button>
+        <button type="button" onclick="updateSlip()">स्लिप तैयार करें</button>
+        <button type="button" class="secondary" onclick="window.print()">प्रिंट करें</button>
       </div>
       <div class="output" id="slipArea">
         नाम: — | विवरण: — | दिनांक: <span id="todayDate"></span>
@@ -124,6 +151,27 @@
       const dt = new Date().toLocaleDateString("hi-IN");
       document.getElementById("slipArea").textContent =
         "नाम: " + name + " | विवरण: " + note + " | दिनांक: " + dt;
+    }
+
+    function renderImages() {
+      const input = document.getElementById("imgInput");
+      const preview = document.getElementById("imgPreview");
+      preview.innerHTML = "";
+      Array.from(input.files || []).forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.alt = file.name;
+          preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clearImages() {
+      document.getElementById("imgInput").value = "";
+      document.getElementById("imgPreview").innerHTML = "";
     }
   </script>
 
