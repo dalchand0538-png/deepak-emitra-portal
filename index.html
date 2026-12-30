@@ -4,9 +4,128 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deepak e-Mitra Portal</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #f3f6fb; color: #1f2937; }
+    header {
+      background: #0f4c81; color: #fff; padding: 18px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 24px; }
+    header p { margin: 6px 0 0; font-size: 14px; opacity: 0.9; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+    .section {
+      background: #fff; border-radius: 10px; padding: 18px;
+      margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .section h2 { margin-top: 0; font-size: 18px; color: #0f4c81; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .btn-link {
+      display: block; text-align: center; padding: 12px 14px;
+      background: #e8f1fb; color: #0f4c81; text-decoration: none;
+      border-radius: 8px; font-weight: bold; border: 1px solid #c6dcf7;
+    }
+    .btn-link:hover { background: #d5e6fa; }
+    .tool-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    input[type="text"] {
+      flex: 1; min-width: 200px; padding: 10px;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+    }
+    button {
+      padding: 10px 16px; border: none; border-radius: 6px;
+      background: #0f4c81; color: #fff; cursor: pointer; font-size: 14px;
+    }
+    button.secondary { background: #475569; }
+    .output {
+      padding: 12px; background: #f8fafc; border: 1px dashed #94a3b8;
+      border-radius: 6px; font-weight: bold; word-break: break-all;
+    }
+    /* प्रिंट-फ़्रेंडली लेआउट */
+    @media print {
+      body { background: #fff; }
+      header { background: #fff; color: #000; border-bottom: 2px solid #000; }
+      .no-print { display: none !important; }
+      .section { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Deepak e-Mitra Portal</h1>
-  <p>यहाँ से टूल्स और सेवाएं जोड़ें।</p>
+
+  <header>
+    <h1>Deepak e-Mitra Portal</h1>
+    <p>त्वरित लिंक, प्रिंट-फ़्रेंडली लेआउट और उपयोगी ब्राउज़र टूल्स</p>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. बटन और लिंक्स -->
+    <div class="section">
+      <h2>ज़रूरी पोर्टल और लिंक्स</h2>
+      <div class="grid">
+        <a class="btn-link" href="https://sso.rajasthan.gov.in/" target="_blank">Rajasthan SSO</a>
+        <a class="btn-link" href="https://emitra.rajasthan.gov.in/" target="_blank">e-Mitra Portal</a>
+        <a class="btn-link" href="https://rajpsp.nic.in/" target="_blank">RTE / PSP Portal</a>
+        <a class="btn-link" href="https://uidai.gov.in/" target="_blank">UIDAI (Aadhaar)</a>
+      </div>
+    </div>
+
+    <!-- 2. छोटा ब्राउज़र टूल: स्ट्रॉन्ग पासवर्ड जनरेटर -->
+    <div class="section no-print">
+      <h2>छोटा टूल: पासवर्ड जनरेटर</h2>
+      <div class="tool-row">
+        <button onclick="generatePassword()">नया पासवर्ड बनाएं</button>
+        <button class="secondary" onclick="copyPassword()">कॉपी करें</button>
+      </div>
+      <div class="output" id="pwdOutput">यहाँ नया पासवर्ड दिखेगा...</div>
+    </div>
+
+    <!-- 3. प्रिंट-फ़्रेंडली ग्राहक पर्ची / नोट -->
+    <div class="section">
+      <h2>प्रिंट-फ़्रेंडली स्लिप / नोट</h2>
+      <div class="tool-row no-print">
+        <input type="text" id="custName" placeholder="ग्राहक का नाम लिखें">
+        <input type="text" id="serviceNote" placeholder="काम / टोकन / शुल्क विवरण">
+        <button onclick="updateSlip()">स्लिप तैयार करें</button>
+        <button class="secondary" onclick="window.print()">प्रिंट करें</button>
+      </div>
+      <div class="output" id="slipArea">
+        नाम: — | विवरण: — | दिनांक: <span id="todayDate"></span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("hi-IN");
+
+    function generatePassword() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$!";
+      let pwd = "";
+      for (let i = 0; i < 12; i++) {
+        pwd += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById("pwdOutput").textContent = pwd;
+    }
+
+    function copyPassword() {
+      const text = document.getElementById("pwdOutput").textContent;
+      if (text && !text.includes("यहाँ नया पासवर्ड")) {
+        navigator.clipboard.writeText(text);
+        alert("पासवर्ड कॉपी हो गया!");
+      }
+    }
+
+    function updateSlip() {
+      const name = document.getElementById("custName").value || "—";
+      const note = document.getElementById("serviceNote").value || "—";
+      const dt = new Date().toLocaleDateString("hi-IN");
+      document.getElementById("slipArea").textContent =
+        "नाम: " + name + " | विवरण: " + note + " | दिनांक: " + dt;
+    }
+  </script>
+
 </body>
 </html>
